@@ -1,0 +1,23 @@
+@font-face {
+  font-family: 'Nodesto Caps Condensed';
+  src: url('/fonts/Nodesto Caps Condensed/Nodesto Caps Condensed.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Nodesto Caps Condensed';
+  src: url('/fonts/Nodesto Caps Condensed/NodestoCapsCondensed-Bold.otf') format('opentype');
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: 'Nodesto Caps Condensed';
+  src: url('/fonts/Nodesto Caps Condensed/NodestoCapsCondensed-Italic.otf') format('opentype');
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Nodesto Caps Condensed';
+  src: url('/fonts/Nodesto Caps Condensed/NodestoCapsCondensed-Bold Italic.otf') format('opentype');
+  font-weight: bold;
+  font-style: italic;
+}

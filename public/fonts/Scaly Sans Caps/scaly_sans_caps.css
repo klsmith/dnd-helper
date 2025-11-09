@@ -1,0 +1,23 @@
+@font-face {
+  font-family: 'Scaly Sans Caps';
+  src: url('/fonts/Scaly Sans Caps/Scaly Sans Caps.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Scaly Sans Caps';
+  src: url('/fonts/Scaly Sans Caps/Scaly Sans Caps Bold.otf') format('opentype');
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: 'Scaly Sans Caps';
+  src: url('/fonts/Scaly Sans Caps/Scaly Sans Caps Italic.otf') format('opentype');
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Scaly Sans Caps';
+  src: url('/fonts/Scaly Sans Caps/Scaly Sans Caps Bold Italic.otf') format('opentype');
+  font-weight: bold;
+  font-style: italic;
+}

@@ -1,0 +1,371 @@
+<!-- Overview -->
+<section id="overview">
+  <div id="overview-left">
+    <h1 id="title">Dungeons & Dragons</h1>
+    <div id="overview-banner" class="input-label-pair">
+      <input id="character-name-input"
+             type="text"
+             autocomplete="off"
+             spellcheck="false"
+      />
+      <label for="character-name-input">Character Name</label>
+    </div>
+  </div>
+  <div id="overview-right">
+    <div class="input-label-pair">
+      <input id="class-and-level-input"
+             type="text"
+             autocomplete="off"
+      />
+      <label for="class-and-level-input">Class & Level</label>
+    </div>
+    <div class="input-label-pair">
+      <input id="background-input"
+             type="text"
+             autocomplete="off"
+      />
+      <label for="background-input">Background</label>
+    </div>
+    <div class="input-label-pair">
+      <input id="player-name-input"
+             type="text"
+             autocomplete="off"
+      />
+      <label for="player-name-input">Player Name</label>
+    </div>
+    <div class="input-label-pair">
+      <input id="race-input"
+             type="text"
+             autocomplete="off"
+             spellcheck="false"
+      />
+      <label for="race-input">Race</label>
+    </div>
+    <div class="input-label-pair">
+      <input id="alignment-input"
+             type="text"
+             autocomplete="off"
+      />
+      <label for="alignment-input">Alignment</label>
+    </div>
+    <div class="input-label-pair">
+      <input id="experience-points-input"
+             type="text"
+             autocomplete="off"
+      />
+      <label for="experience-points-input">Experience Points</label>
+    </div>
+  </div>
+</section>
+
+<section id="attributes"
+         class="light-box">
+  @for (attribute of attributes; track attribute.name) {
+    <div class="attribute">
+      <label for="{{attribute.name}}-input">{{ attribute.abbr }}</label>
+      <input id="{{attribute.name}}-input"
+             class="attribute-input"
+             type="number"
+             max="20"
+             min="0"
+             autocomplete="off"
+             (input)="updateAttribute($event, attribute)"
+      />
+      @let modifier = attribute.modifier();
+      @let showPlus = modifier != null && modifier >= 0;
+      <input id="{{attribute.name}}-mod-input"
+             class="attribute-mod-input"
+             type="text"
+             readonly
+             [value]="showPlus ? '+' + modifier : modifier"
+      />
+    </div>
+  }
+</section>
+
+<section id="inspiration">
+  <input id="inspiration-input"
+         type="number"
+         min="0"
+         max="99"
+  />
+  <label for="inspiration-input">
+    Inspiration
+  </label>
+</section>
+
+<section id="proficiency-bonus">
+  <input id="proficiency-bonus-input"
+         type="number"
+         min="0"
+         max="99"
+  />
+  <label for="proficiency-bonus-input">
+    Proficiency Bonus
+  </label>
+</section>
+
+<section id="passive-perception">
+  <input id="passive-perception-input"
+         type="number"
+         min="0"
+         max="99"
+  />
+  <label for="passive-perception-input">
+    Passive Perception
+  </label>
+</section>
+
+<section id="saving-throws">
+  <ul>
+    @for (attribute of attributes; track attribute.name) {
+      <li>
+        <input
+          id="{{attribute.name}}-checkbox-input"
+          class="fillable-circle"
+          type="checkbox"
+        />
+        <input
+          class="mod-display"
+          type="number"
+        />
+        <label for="{{attribute.name}}-checkbox-input">
+          {{ attribute.name }}
+        </label>
+      </li>
+    }
+  </ul>
+  <label>Saving Throws</label>
+</section>
+
+<section id="skills">
+  <ul>
+    @for (skill of skills; track skill.name) {
+      <li>
+        <input
+          id="{{skill.name}}-checkbox-input"
+          class="fillable-circle"
+          type="checkbox"
+        />
+        @let value = skill.value();
+        @let showPlus = value != null && value >= 0;
+        <input
+          class="mod-display"
+          type="text"
+          readonly
+          [value]="showPlus ? '+' + value : value"
+        />
+        <label for="{{skill.name}}-checkbox-input">
+          {{ skill.name }}
+        </label>
+      </li>
+    }
+  </ul>
+  <label>Skills</label>
+</section>
+
+<section id="combat-stats"
+         class="light-box">
+  <div id="armor-class">
+    <input
+      id="armor-class-input"
+      type="number"
+    />
+    <label for="armor-class-input">
+      Armor<br/>Class
+    </label>
+  </div>
+  <div id="initiative">
+    <input
+      id="initiative-input"
+      type="number"
+    />
+    <label for="initiative-input">
+      Initiative
+    </label>
+  </div>
+  <div id="speed">
+    <input
+      id="speed-input"
+      type="number"
+    />
+    <label for="speed-input">
+      Speed
+    </label>
+  </div>
+  <div id="hit-points">
+    <div id="hit-point-state-container">
+      <div class="input-label-pair">
+        <input
+          id="hpcurrent-input"
+          type="number"
+        />
+        <label for="hpcurrent-input">
+          Current HP
+        </label>
+      </div>
+      <div>+</div>
+      <div class="input-label-pair">
+        <input
+          id="hptemp-input"
+          type="number"
+        />
+        <label for="hptemp-input">
+          Temp HP
+        </label>
+      </div>
+    </div>
+    <div id="hit-point-maximum"
+         class="input-label-pair">
+      <input
+        id="hpmax-input"
+        type="number"
+      />
+      <label for="hpmax-input">
+        Max HP
+      </label>
+    </div>
+  </div>
+  <div id="hit-dice">
+    <div id="hit-dice-total">
+      <label for="hit-dice-total-input">
+        Total:
+      </label>
+      <input
+        id="hit-dice-total-input"
+        type="number"
+      />
+    </div>
+    <div id="hit-dice-current"
+         class="input-label-pair">
+      <input
+        id="hit-dice-current-input"
+        type="text"
+      />
+      <label for="hit-dice-current-input">
+        Hit Dice
+      </label>
+    </div>
+  </div>
+  <div id="death-save">
+    <label id="success-label">
+      Successes
+    </label>
+    <input
+      id="success-1-input"
+      class="fillable-circle"
+      type="checkbox"
+    />
+    <input
+      id="success-2-input"
+      class="fillable-circle"
+      type="checkbox"
+    />
+    <input
+      id="success-3-input"
+      class="fillable-circle"
+      type="checkbox"
+    />
+    <label id="failure-label">
+      Failures
+    </label>
+    <input
+      id="failure-1-input"
+      class="fillable-circle"
+      type="checkbox"
+    />
+    <input
+      id="failure-2-input"
+      class="fillable-circle"
+      type="checkbox"
+    />
+    <input
+      id="failure-3-input"
+      class="fillable-circle"
+      type="checkbox"
+    />
+    <label id="death-save-label">
+      Death Saves
+    </label>
+  </div>
+</section>
+
+<section id="proficiencies">
+  <textarea id="proficiencies-textarea"></textarea>
+  <label>Other Proficiencies & Languages</label>
+</section>
+
+<section id="attacks">
+  <table id="attack-table">
+    <thead>
+    <tr>
+      <th>Name</th>
+      <th>ATK Bonus</th>
+      <th>Damage/Type</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td><input type="text"/></td>
+      <td><input type="text"/></td>
+      <td><input type="text"/></td>
+    </tr>
+    <tr>
+      <td><input type="text"/></td>
+      <td><input type="text"/></td>
+      <td><input type="text"/></td>
+    </tr>
+    <tr>
+      <td><input type="text"/></td>
+      <td><input type="text"/></td>
+      <td><input type="text"/></td>
+    </tr>
+    </tbody>
+  </table>
+  <textarea></textarea>
+  <label>Attacks & Spellcasting</label>
+</section>
+
+<section id="equipment">
+  <div class="equipment-main">
+    <ul id="coins">
+      @for (coinType of coinTypes; track coinType) {
+        <li>
+          <label id="{{coinType}}-input">
+            {{ coinType }}
+          </label>
+          <input
+            id="{{coinType}}-input"
+            type="number"
+          />
+        </li>
+      }
+    </ul>
+    <textarea></textarea>
+  </div>
+  <label>Equipment</label>
+</section>
+
+<section id="personality">
+  <div id="personality-traits">
+    <textarea></textarea>
+    <label>Personality Traits</label>
+  </div>
+  <div id="ideals">
+    <textarea></textarea>
+    <label>Ideals</label>
+  </div>
+  <div id="bonds">
+    <textarea></textarea>
+    <label>Bonds</label>
+  </div>
+  <div id="flaws">
+    <textarea></textarea>
+    <label>Flaws</label>
+  </div>
+</section>
+
+<section id="features">
+  <textarea></textarea>
+  <label>Features & Traits</label>
+</section>

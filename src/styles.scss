@@ -1,1 +1,64 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --title-font: 'KINGDOM CROWN', sans-serif;
+  --main-font: var(--scaly-sans), 'ScalaSansOT', sans-serif;
+  --handwriting-font: 'Shantell Sans', sans-serif;
+
+  --bookinsanity-font: 'Bookinsanity', serif;
+  --dungeon-drop-case-font: 'Dungeon Drop Case', serif;
+  --mr-eaves-font: 'Mr Eaves', serif;
+  --nodest-caps-condensed: 'Nodesto Caps Condensed', serif;
+  --scaly-sans: 'Scaly Sans', serif;
+  --scaly-sans-caps: 'Scaly Sans Caps', serif;
+  --solbera-imitation: 'Solbera Imitation', serif;
+  --zatanna-misdirection: 'Zatanna Misdirection', serif;
+
+  --dark-background: #000000;
+
+  --phb-text-color: #000000;
+  --phb-header-color: #58180D;
+  --phb-stat-hr-color: #9C2B1B;
+  --phb-logo-color: #ED1C24;
+  --phb-footer-text-color: #B89A67;
+  --phb-page-hr-color: #C9AD6A;
+  --phb-footer-decoration-color: #E7D29B;
+  --phb-table-color: #E0E5C1;
+  --phb-background-color: #F2ECE4;
+  --phb-background-color-darker: #{darken(#F2ECE4, 10%)};
+
+  font-family: var(--main-font);
+  font-weight: normal;
+  font-size: 16px;
+
+  color: var(--phb-text-color);
+}
+
+.main-font {
+  font-family: var(--main-font);
+  font-weight: normal;
+}
+
+.title-font {
+  font-family: var(--title-font);
+}
+
+html, body {
+  background: white;
+  @media screen {
+    background: var(--dark-background);
+  }
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  height: 100vh;
+  min-width: fit-content;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.5rem;
+}
