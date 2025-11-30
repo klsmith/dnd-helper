@@ -20,6 +20,7 @@ export class AppComponent {
   navOptions = [
     {display: 'Game', route: '/game'},
     {display: 'Character Sheet', route: '/sheet'},
+    {display: 'Cole\'s Character Sheet', route: '/coles-sheet'}
   ]
 
 }

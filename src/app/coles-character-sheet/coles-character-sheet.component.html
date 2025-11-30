@@ -1,0 +1,216 @@
+<!-- Overview -->
+<section id="overview">
+  <div class="input-label-pair">
+    <input id="character-name-input"
+           type="text"
+           autocomplete="off"
+           spellcheck="false"
+    />
+    <label for="character-name-input">Character Name</label>
+  </div>
+  <div class="input-label-pair">
+    <input id="race-input"
+           type="text"
+           autocomplete="off"
+           spellcheck="false"
+    />
+    <label for="race-input">Race</label>
+  </div>
+  <div class="input-label-pair">
+    <input id="experience-points-input"
+           type="text"
+           autocomplete="off"
+    />
+    <label for="experience-points-input">Experience Points</label>
+  </div>
+  <div class="input-label-pair">
+    <input id="background-input"
+           type="text"
+           autocomplete="off"
+    />
+    <label for="background-input">Background</label>
+  </div>
+  <div class="input-label-pair">
+    <input id="class-and-level-input"
+           type="text"
+           autocomplete="off"
+    />
+    <label for="class-and-level-input">Class & Level</label>
+  </div>
+  <div class="input-label-pair">
+    <input id="inspiration-input"
+           type="number"
+           min="0"
+           max="99"
+    />
+    <label for="inspiration-input">
+      Inspiration
+    </label>
+  </div>
+</section>
+
+<section id="attributes"
+         class="heavy-box">
+  @for (attribute of attributes; track attribute.name) {
+    <div class="attribute">
+      <div class="attribute-label-container">
+        <label for="{{attribute.name}}-checkbox-input">
+          {{ attribute.abbr }}
+        </label>
+      </div>
+      <div class="attribute-subsection">
+        <input id="{{attribute.name}}-input"
+               class="attribute-input"
+               type="number"
+               max="20"
+               min="0"
+               autocomplete="off"
+               (input)="updateAttribute($event, attribute)"
+        />
+        <input
+          id="{{attribute.name}}-checkbox-input"
+          class="proficiency-checkbox fillable-circle"
+          type="checkbox"
+        />
+        @let modifier = attribute.modifier();
+        @let showPlus = modifier != null && modifier >= 0;
+        <input id="{{attribute.name}}-mod-input"
+               class="attribute-input"
+               type="text"
+               readonly
+               [value]="showPlus ? '+' + modifier : modifier"
+        />
+      </div>
+    </div>
+  }
+</section>
+
+
+<section id="combat-stats"
+         class="heavy-box">
+  <div id="hp-current-max"
+       class="combat-stat diagonal-split">
+    <label id="hp-current-label"
+           class="left-label">
+      HP
+    </label>
+    <label id="hp-max-label"
+           class="right-label">
+      Max
+    </label>
+  </div>
+  <div id="hp-temp"
+       class="combat-stat">
+    <label>
+      Temp HP
+    </label>
+  </div>
+  <div id="hit-dice"
+       class="combat-stat diagonal-split">
+    <label id="hp-current-label"
+           class="left-label">
+      Hit Dice
+    </label>
+    <label id="hp-max-label"
+           class="right-label">
+      Max
+    </label>
+  </div>
+  <div id="death-saves"
+       class="combat-stat">
+    <label id="hp-max-label"
+           class="right-label">
+      Death Saves
+    </label>
+  </div>
+</section>
+
+<section id="other-combat-stats"
+         class="heavy-box">
+  <div id="death-saves"
+       class="other-combat-stat">
+    <label id="hp-max-label"
+           class="right-label">
+      Armor Class
+    </label>
+  </div>
+  <div class="other-combat-stat">
+    <label id="initiative-label">
+      Initiative
+    </label>
+  </div>
+  <div class="other-combat-stat">
+    <label id="speed-label">
+      Speed
+    </label>
+  </div>
+  <div class="other-combat-stat">
+    <label id="proficiency-label">
+      Proficiency
+    </label>
+  </div>
+</section>
+
+<section id="skills">
+  <label>Skills</label>
+  <ul>
+    @for (skill of skills; track skill.name) {
+      <li>
+        <input
+          id="{{skill.name}}-expertise-input"
+          class="fillable-circle"
+          type="checkbox"
+        />
+        <input
+          id="{{skill.name}}-proficiency-input"
+          class="fillable-circle"
+          type="checkbox"
+        />
+        @let value = skill.value();
+        @let showPlus = value != null && value >= 0;
+        <input
+          class="mod-display"
+          type="text"
+          readonly
+          [value]="showPlus ? '+' + value : value"
+        />
+        <label for="{{skill.name}}-proficiency-input">
+          {{ skill.name }}
+          <span class="attribute-tag">
+            ({{ skill.attribute }})
+          </span>
+        </label>
+      </li>
+    }
+  </ul>
+</section>
+
+<section id="proficiencies">
+  <label>Proficiencies</label>
+  <textarea id="proficiencies-textarea"></textarea>
+</section>
+
+<section id="equipment">
+  <ul id="coins" class="heavy-box">
+    @for (coinType of coinTypes; track coinType) {
+      <li>
+        <label id="{{coinType}}-input">
+          {{ coinType }}
+        </label>
+        <input
+          id="{{coinType}}-input"
+          type="number"
+        />
+      </li>
+    }
+  </ul>
+  <div class="equipment-main heavy-box">
+    <label>Equipment</label>
+    <textarea></textarea>
+  </div>
+</section>
+
+<section id="features">
+  <label>Features & Traits</label>
+  <textarea></textarea>
+</section>
